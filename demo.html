@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Interface Demo</title>
+    <link rel="stylesheet" href="Style.css">
+    <style>
+        /* Demo-specific enhancements */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .demo-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-controls {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #444;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        .theme-selector {
+            margin: 10px 0;
+        }
+
+        .theme-selector label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        .stats {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        /* Enhanced message styles for demo */
+        .message {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            position: relative;
+            animation: fadeInMessage 0.3s ease-in;
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: right;
+            margin-left: 20%;
+        }
+
+        .bot-message {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            margin-right: 20%;
+        }
+
+        .system-message {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .timestamp {
+            font-size: 0.75em;
+            opacity: 0.7;
+            margin-left: 8px;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Theme variations */
+        .dark-theme #chat-container {
+            background-color: #2d3748;
+            border-color: #4a5568;
+        }
+
+        .dark-theme #chat-header {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #e2e8f0;
+        }
+
+        .dark-theme #chat-window {
+            background-color: #2d3748;
+            color: #e2e8f0;
+        }
+
+        .dark-theme #chat-messages {
+            background-color: #1a202c;
+        }
+
+        .dark-theme #chat-message {
+            background-color: #4a5568;
+            color: #e2e8f0;
+            border: 1px solid #718096;
+        }
+
+        .dark-theme #chat-send {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .modern-theme #chat-container {
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: none;
+            background: white;
+        }
+
+        .modern-theme #chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0;
+        }
+
+        .modern-theme #chat-send {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .modern-theme #chat-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .modern-theme #chat-message {
+            border: 2px solid #eee;
+            border-radius: 20px;
+            padding: 10px 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .modern-theme #chat-message:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .demo-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .demo-info {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Chat Interface Demo</h1>
+    
+    <div class="demo-container">
+        <div class="demo-info">
+            <h2>📋 Features Demonstrated</h2>
+            <ul>
+                <li><strong>Basic Chat Interface</strong> - Complete working chat widget</li>
+                <li><strong>Message Types</strong> - User, bot, and system messages</li>
+                <li><strong>Auto-scroll</strong> - Messages automatically scroll to bottom</li>
+                <li><strong>Enter to Send</strong> - Press Enter to send messages</li>
+                <li><strong>Responsive Design</strong> - Works on mobile and desktop</li>
+                <li><strong>Theme Support</strong> - Switch between different themes</li>
+                <li><strong>Accessibility</strong> - ARIA labels and keyboard navigation</li>
+                <li><strong>Animations</strong> - Smooth message animations</li>
+            </ul>
+
+            <h2>🎨 Theme Options</h2>
+            <div class="theme-selector">
+                <label><input type="radio" name="theme" value="default" checked> Default</label>
+                <label><input type="radio" name="theme" value="dark-theme"> Dark Theme</label>
+                <label><input type="radio" name="theme" value="modern-theme"> Modern Theme</label>
+            </div>
+
+            <h2>📊 Chat Statistics</h2>
+            <div class="stats">
+                <div>Messages sent: <span id="message-count">0</span></div>
+                <div>Chat uptime: <span id="uptime">0</span> seconds</div>
+                <div>Last message: <span id="last-message">None</span></div>
+            </div>
+
+            <h2>🔧 Test Commands</h2>
+            <p>Try these commands in the chat:</p>
+            <ul>
+                <li><code>/help</code> - Show help message</li>
+                <li><code>/clear</code> - Clear all messages</li>
+                <li><code>/time</code> - Show current time</li>
+                <li><code>/random</code> - Get a random number</li>
+                <li><code>/theme [name]</code> - Change theme</li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="demo-controls">
+                <h3>🎛️ Controls</h3>
+                <button onclick="clearMessages()">Clear Messages</button>
+                <button onclick="addTestMessages()">Add Test Messages</button>
+                <button onclick="simulateTyping()">Simulate Typing</button>
+            </div>
+
+            <div id="chat-container" role="application" aria-label="Demo chat interface">
+                <div id="chat-header" role="banner">
+                    <span>💬 Demo Chat</span>
+                    <span style="float: right; font-size: 0.8em;" id="status">Online</span>
+                </div>
+                <div id="chat-window">
+                    <div id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages">
+                        <div class="message system-message">
+                            Welcome to the Chat Interface Demo!
+                            <span class="timestamp">Just now</span>
+                        </div>
+                        <div class="message bot-message">
+                            Try typing a message or use one of the test commands.
+                            <span class="timestamp">Just now</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text" 
+                               id="chat-message" 
+                               placeholder="Type a message... (try /help)"
+                               autocomplete="off"
+                               aria-label="Message input"
+                               maxlength="500">
+                        <button id="chat-send" 
+                                type="button"
+                                aria-label="Send message">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-info">
+            <h2>📖 Documentation</h2>
+            <p>This demo showcases all the features documented in:</p>
+            <ul>
+                <li><strong>README.md</strong> - Complete usage guide</li>
+                <li><strong>API_REFERENCE.md</strong> - Technical API documentation</li>
+                <li><strong>EXAMPLES.md</strong> - Practical examples and integration guides</li>
+            </ul>
+
+            <h2>🚀 Quick Start</h2>
+            <pre><code>&lt;link rel="stylesheet" href="Style.css"&gt;
+
+&lt;div id="chat-container"&gt;
+  &lt;div id="chat-header"&gt;Chat&lt;/div&gt;
+  &lt;div id="chat-window"&gt;
+    &lt;div id="chat-messages"&gt;&lt;/div&gt;
+    &lt;input id="chat-message"&gt;
+    &lt;button id="chat-send"&gt;Send&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+            <h2>🔗 Integration Examples</h2>
+            <ul>
+                <li>Vanilla JavaScript (current demo)</li>
+                <li>React Components</li>
+                <li>Vue.js Components</li>
+                <li>WebSocket Integration</li>
+                <li>File Upload Support</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        class DemoChatInterface {
+            constructor() {
+                this.messageInput = document.getElementById('chat-message');
+                this.sendButton = document.getElementById('chat-send');
+                this.messagesContainer = document.getElementById('chat-messages');
+                this.messageCount = 0;
+                this.startTime = Date.now();
+                
+                this.botResponses = [
+                    "That's interesting! Tell me more.",
+                    "I understand what you mean.",
+                    "Thanks for sharing that with me!",
+                    "How can I help you with that?",
+                    "That's a great point!",
+                    "I'm here to help whenever you need.",
+                    "Sounds good to me!",
+                    "I appreciate you taking the time to chat."
+                ];
+                
+                this.init();
+            }
+            
+            init() {
+                // Event listeners
+                this.sendButton.addEventListener('click', () => this.sendMessage());
+                this.messageInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+                
+                // Theme switching
+                document.querySelectorAll('input[name="theme"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        this.changeTheme(e.target.value);
+                    });
+                });
+                
+                // Update uptime
+                setInterval(() => this.updateUptime(), 1000);
+                
+                // Focus input
+                this.messageInput.focus();
+            }
+            
+            sendMessage() {
+                const message = this.messageInput.value.trim();
+                if (message) {
+                    this.addMessage(message, 'user');
+                    this.messageInput.value = '';
+                    this.messageCount++;
+                    this.updateStats(message);
+                    
+                    // Handle commands
+                    if (message.startsWith('/')) {
+                        this.handleCommand(message);
+                    } else {
+                        // Simulate bot response
+                        setTimeout(() => {
+                            const response = this.botResponses[Math.floor(Math.random() * this.botResponses.length)];
+                            this.addMessage(response, 'bot');
+                        }, 500 + Math.random() * 1500);
+                    }
+                }
+            }
+            
+            handleCommand(command) {
+                const [cmd, ...args] = command.toLowerCase().split(' ');
+                
+                switch (cmd) {
+                    case '/help':
+                        this.addMessage('Available commands: /help, /clear, /time, /random, /theme [default|dark|modern]', 'system');
+                        break;
+                    case '/clear':
+                        this.clearMessages();
+                        break;
+                    case '/time':
+                        this.addMessage(`Current time: ${new Date().toLocaleString()}`, 'system');
+                        break;
+                    case '/random':
+                        this.addMessage(`Random number: ${Math.floor(Math.random() * 100) + 1}`, 'system');
+                        break;
+                    case '/theme':
+                        const theme = args[0] || 'default';
+                        this.changeTheme(theme === 'default' ? 'default' : `${theme}-theme`);
+                        this.addMessage(`Theme changed to: ${theme}`, 'system');
+                        break;
+                    default:
+                        this.addMessage(`Unknown command: ${cmd}. Type /help for available commands.`, 'system');
+                }
+            }
+            
+            addMessage(text, type = 'default') {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}-message`;
+                
+                const timestamp = new Date().toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                messageDiv.innerHTML = `
+                    ${this.escapeHtml(text)}
+                    <span class="timestamp">${timestamp}</span>
+                `;
+                
+                this.messagesContainer.appendChild(messageDiv);
+                this.scrollToBottom();
+                
+                // Announce to screen readers
+                if (type === 'bot' || type === 'system') {
+                    setTimeout(() => {
+                        messageDiv.setAttribute('aria-label', `New ${type} message: ${text}`);
+                    }, 100);
+                }
+            }
+            
+            scrollToBottom() {
+                this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+            }
+            
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+            
+            changeTheme(theme) {
+                // Remove existing theme classes
+                document.body.className = document.body.className.replace(/\w+-theme/g, '');
+                
+                // Add new theme class
+                if (theme !== 'default') {
+                    document.body.classList.add(theme);
+                }
+                
+                // Update radio button
+                document.querySelector(`input[value="${theme}"]`).checked = true;
+            }
+            
+            updateStats(lastMessage) {
+                document.getElementById('message-count').textContent = this.messageCount;
+                document.getElementById('last-message').textContent = lastMessage.substring(0, 30) + (lastMessage.length > 30 ? '...' : '');
+            }
+            
+            updateUptime() {
+                const uptime = Math.floor((Date.now() - this.startTime) / 1000);
+                document.getElementById('uptime').textContent = uptime;
+            }
+            
+            clearMessages() {
+                this.messagesContainer.innerHTML = '';
+                this.addMessage('Chat cleared!', 'system');
+                this.messageCount = 0;
+                this.updateStats('');
+            }
+        }
+        
+        // Global functions for demo controls
+        function clearMessages() {
+            chatDemo.clearMessages();
+        }
+        
+        function addTestMessages() {
+            const testMessages = [
+                { text: "Hello, this is a test message!", type: "user" },
+                { text: "This is a bot response with some longer text to show how messages wrap.", type: "bot" },
+                { text: "System notification: This is what system messages look like.", type: "system" },
+                { text: "User messages appear on the right side.", type: "user" },
+                { text: "Bot messages appear on the left with a different color.", type: "bot" }
+            ];
+            
+            testMessages.forEach((msg, index) => {
+                setTimeout(() => {
+                    chatDemo.addMessage(msg.text, msg.type);
+                }, index * 500);
+            });
+        }
+        
+        function simulateTyping() {
+            const messages = [
+                "Simulating typing...",
+                "This shows how messages",
+                "appear in real-time",
+                "with natural delays"
+            ];
+            
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    chatDemo.addMessage(msg, 'bot');
+                }, index * 1000);
+            });
+        }
+        
+        // Initialize demo when DOM is loaded
+        let chatDemo;
+        document.addEventListener('DOMContentLoaded', () => {
+            chatDemo = new DemoChatInterface();
+        });
+        
+        // Add some demo interactivity
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + K to focus input
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('chat-message').focus();
+            }
+        });
+    </script>
+</body>
+</html>
