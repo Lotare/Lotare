@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономический Магнат - Браузерная Игра</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Заголовок игры -->
+        <header class="game-header">
+            <h1>💰 Экономический Магнат</h1>
+            <div class="resources">
+                <div class="resource">
+                    <span class="resource-icon">💰</span>
+                    <span class="resource-label">Деньги:</span>
+                    <span id="money" class="resource-value">1000</span>
+                </div>
+                <div class="resource">
+                    <span class="resource-icon">⚡</span>
+                    <span class="resource-label">Энергия:</span>
+                    <span id="energy" class="resource-value">50</span>
+                </div>
+                <div class="resource">
+                    <span class="resource-icon">👥</span>
+                    <span class="resource-label">Население:</span>
+                    <span id="population" class="resource-value">10</span>
+                </div>
+                <div class="resource">
+                    <span class="resource-icon">😊</span>
+                    <span class="resource-label">Счастье:</span>
+                    <span id="happiness" class="resource-value">75%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основная игровая область -->
+        <main class="game-main">
+            <!-- Панель статистики -->
+            <aside class="stats-panel">
+                <div class="stats-section">
+                    <h3>📊 Статистика</h3>
+                    <div class="stat-item">
+                        <span>Доход в секунду:</span>
+                        <span id="income-per-second">+10</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Общий доход:</span>
+                        <span id="total-income">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Уровень:</span>
+                        <span id="level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Опыт:</span>
+                        <span id="experience">0/100</span>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h3>🏆 Достижения</h3>
+                    <div id="achievements" class="achievements-list">
+                        <!-- Достижения будут добавлены динамически -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Центральная область с зданиями -->
+            <section class="buildings-area">
+                <h2>🏢 Ваши Предприятия</h2>
+                <div id="buildings-list" class="buildings-grid">
+                    <!-- Здания будут добавлены динамически -->
+                </div>
+            </section>
+
+            <!-- Панель покупок -->
+            <aside class="shop-panel">
+                <h3>🛒 Магазин</h3>
+                <div class="shop-tabs">
+                    <button class="tab-button active" data-tab="buildings">Здания</button>
+                    <button class="tab-button" data-tab="upgrades">Улучшения</button>
+                </div>
+
+                <div id="buildings-shop" class="shop-content active">
+                    <div class="shop-item" data-building="lemonade-stand">
+                        <div class="shop-item-icon">🥤</div>
+                        <div class="shop-item-info">
+                            <h4>Лимонадный Стенд</h4>
+                            <p>Доход: +2/сек</p>
+                            <p class="price">💰 50</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+
+                    <div class="shop-item" data-building="coffee-shop">
+                        <div class="shop-item-icon">☕</div>
+                        <div class="shop-item-info">
+                            <h4>Кофейня</h4>
+                            <p>Доход: +10/сек</p>
+                            <p class="price">💰 300</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+
+                    <div class="shop-item" data-building="restaurant">
+                        <div class="shop-item-icon">🍽️</div>
+                        <div class="shop-item-info">
+                            <h4>Ресторан</h4>
+                            <p>Доход: +50/сек</p>
+                            <p class="price">💰 2000</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+
+                    <div class="shop-item" data-building="factory">
+                        <div class="shop-item-icon">🏭</div>
+                        <div class="shop-item-info">
+                            <h4>Завод</h4>
+                            <p>Доход: +200/сек</p>
+                            <p class="price">💰 15000</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+
+                    <div class="shop-item" data-building="bank">
+                        <div class="shop-item-icon">🏦</div>
+                        <div class="shop-item-info">
+                            <h4>Банк</h4>
+                            <p>Доход: +1000/сек</p>
+                            <p class="price">💰 100000</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+                </div>
+
+                <div id="upgrades-shop" class="shop-content">
+                    <div class="shop-item" data-upgrade="efficiency">
+                        <div class="shop-item-icon">⚡</div>
+                        <div class="shop-item-info">
+                            <h4>Повышение Эффективности</h4>
+                            <p>+20% к доходу всех зданий</p>
+                            <p class="price">💰 5000</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+
+                    <div class="shop-item" data-upgrade="automation">
+                        <div class="shop-item-icon">🤖</div>
+                        <div class="shop-item-info">
+                            <h4>Автоматизация</h4>
+                            <p>Автоматический клик каждые 5 сек</p>
+                            <p class="price">💰 25000</p>
+                        </div>
+                        <button class="buy-button">Купить</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Нижняя панель с кнопками действий -->
+        <footer class="game-footer">
+            <button id="manual-earn" class="action-button primary">
+                💰 Заработать (+<span id="click-value">10</span>)
+            </button>
+            <button id="save-game" class="action-button">💾 Сохранить</button>
+            <button id="reset-game" class="action-button danger">🔄 Сброс</button>
+        </footer>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="achievement-modal" class="modal">
+        <div class="modal-content">
+            <h3>🎉 Новое Достижение!</h3>
+            <div id="achievement-info"></div>
+            <button class="modal-close">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
